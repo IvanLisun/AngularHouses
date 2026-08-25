@@ -5,7 +5,6 @@ import {Injectable, signal, computed} from '@angular/core';
 })
 export class FavoritesService {
     favoriteIds = signal<Set<number | string>>(new Set());
-
     favoritesCount = computed(() => this.favoriteIds().size);
 
     isFavorite(id: number | string): boolean {

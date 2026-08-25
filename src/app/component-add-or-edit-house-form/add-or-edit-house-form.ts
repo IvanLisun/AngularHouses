@@ -22,10 +22,9 @@ export class AddOrEditNewHouseFormComponent {
     @Input() existingLocation?: HousingLocationInterface;
 
     constructor() {
-        this.housingService.getAllHousingLocations().then((list) => {
-            this.housingLocationList = list;
-        });
-    }
+        this.housingService.getAllHousingLocations();
+        this.housingLocationList = this.housingService.housingLocationList();
+        }
 
     applyForm = new FormGroup({
         name: new FormControl(''),
@@ -80,10 +79,10 @@ export class AddOrEditNewHouseFormComponent {
 
             await this.housingService.updateHousingLocation(Number(updatedLocation.id), updatedLocation);
         } else {
-            const currentList = await this.housingService.getAllHousingLocations();
+            const currentList = this.housingService.housingLocationList();
 
             const nextId = currentList.length > 0
-                ? Math.max(...currentList.map(loc => Number(loc.id) || 0)) + 1
+                ? Math.max(...currentList.map((loc:HousingLocationInterface) => Number(loc.id) || 0)) + 1
                 : 0;
 
             const newLocation: HousingLocationInterface = {

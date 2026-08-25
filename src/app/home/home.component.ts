@@ -16,16 +16,16 @@ import {FavoritesService} from "../services/favorites.service";
     styleUrls: ['./home.component.css'],
 })
 export class HomeComponent {
+
     housingLocationList: HousingLocationInterface[] = [];
     filteredLocationList: HousingLocationInterface[] = [];
-    housingService: HousingService = inject(HousingService);
+    readonly housingService= inject(HousingService);
     favoritesService = inject(FavoritesService);
 
     constructor() {
-      this.housingService.getAllHousingLocations().then((housingLocationList: HousingLocationInterface[])=> {
-          this.housingLocationList = housingLocationList;
-          this.filteredLocationList = this.housingLocationList;
-      });
+        this.housingService.getAllHousingLocations();
+        this.housingLocationList = this.housingService.housingLocationList();
+        this.filteredLocationList = this.housingLocationList;
     }
 
     filteredResults(text: string) {
