@@ -1,24 +1,22 @@
 <app-search-box-component (searchEvent)="filteredResults($event)"></app-search-box-component>
+
 <section>
-    <p>Saved favorites count: <strong>{{ favoritesService.favoritesCount() }}</strong></p>
+    <p>Saved favorites count: <strong>{{ favoritesStore.favoriteIds().length }}</strong></p>
 
     <button class="favorite-delete-btn" type="button"
-            (click)="favoritesService.clearFavorites()">
+            (click)="favoritesStore.clearFavorites()">
         Reset
     </button>
 </section>
 
-    <p>{{ filteredLocationList.length }} objects found</p>
+<p>{{ filteredLocationList().length }} objects found</p>
 
 <section class="results">
-    @if (filteredLocationList.length > 0) {
-    @for (housingLocation of filteredLocationList; track housingLocation.id) {
+    @if (filteredLocationList().length > 0) {
+    @for (housingLocation of filteredLocationList(); track housingLocation.id) {
         <app-housing-location
                 [housingLocation]="housingLocation"
-                [isFavorite]="favoritesService.isFavorite(housingLocation.id)"
-                appSpecialThing
-                (locationDeleted)="onLocationDeleted($event)"
-                (favoriteToggled)="favoritesService.toggleFavorite(housingLocation.id)">
+                appSpecialThing>
         </app-housing-location>
         }
     } @else {

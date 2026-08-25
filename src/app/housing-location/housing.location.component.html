@@ -7,10 +7,9 @@
     <button
             class="favorite-add-btn"
             type="button"
-            (click)="favoriteToggled.emit()"
-    >
-        <ng-icon [name]="isFavorite ? 'heroHeartSolid' : 'heroHeart'" />
-        {{ isFavorite ? 'Saved' : 'Add to favorites' }}
+            (click)="toggleFavorite(housingLocation.id)">
+        <ng-icon [name]="isFavorite() ? 'heroHeartSolid' : 'heroHeart'" />
+        {{ isFavorite() ? 'Saved' : 'Add to favorites' }}
     </button>
 
     <button class="delete-btn" (click)="onDelete($event)" title="Delete location">×</button>

@@ -1,12 +1,11 @@
-import {Component, inject, ChangeDetectionStrategy, output, Input} from '@angular/core';
+import {Component, inject, ChangeDetectionStrategy, signal, computed} from '@angular/core';
 import {HousingLocationComponent} from "../housing-location/housing.location.component";
-import {HousingLocationInterface} from '../housing-location/housing-location.interface';
 import {HousingService} from "../services/housing.service";
 import {ReactiveFormsModule} from '@angular/forms';
 import {SpecialThingDirective} from "../directives/special-thing.directive";
 import {SearchBoxComponent} from "../component-search-box/search-box";
 import {RouterLink} from "@angular/router";
-import {FavoritesService} from "../services/favorites.service";
+import {FavoritesStore} from "../stores/favorites-store";
 
 @Component({
     selector: 'app-home',
@@ -17,46 +16,30 @@ import {FavoritesService} from "../services/favorites.service";
 })
 export class HomeComponent {
 
-    housingLocationList: HousingLocationInterface[] = [];
-    filteredLocationList: HousingLocationInterface[] = [];
-    readonly housingService= inject(HousingService);
-    favoritesService = inject(FavoritesService);
+    readonly housingService = inject(HousingService);
+    readonly favoritesStore = inject(FavoritesStore);
 
+    readonly searchQuery = signal('');
     constructor() {
         this.housingService.getAllHousingLocations();
-        this.housingLocationList = this.housingService.housingLocationList();
-        this.filteredLocationList = this.housingLocationList;
     }
 
-    filteredResults(text: string) {
-        if (!text || text.trim() === '') {
-            this.filteredLocationList = this.housingLocationList;
-            return;
+    readonly filteredLocationList = computed(() => {
+        const query = this.searchQuery().toLowerCase().trim();
+        const locations = this.housingService.housingLocationList();
+
+        if (!query) {
+            return locations;
         }
 
-        this.filteredLocationList = this.housingLocationList.filter(
-            housingLocation =>
-                housingLocation?.city.toLowerCase().includes(text.toLowerCase()) ||
-                housingLocation?.name.toLowerCase().includes(text.toLowerCase()) ||
-                housingLocation?.state.toLowerCase().includes(text.toLowerCase())
-        );
+        return locations.filter(item =>
+            item.city.toLowerCase().includes(query) ||
+            item.name.toLowerCase().includes(query) ||
+            item.state.toLowerCase().includes(query)
+        )
+    })
+
+    filteredResults(text: string) {
+        this.searchQuery.set(text);
     }
-
-    onLocationAdded(newLocation: HousingLocationInterface) {
-        this.housingLocationList.push(newLocation);
-        this.filteredLocationList = [...this.housingLocationList];
-    }
-
-    onLocationDeleted(deletedId: number | string) {
-        this.housingLocationList = this.housingLocationList.filter(
-            item => item.id !== deletedId
-        );
-        this.filteredLocationList = this.filteredLocationList.filter(
-            item => item.id !== deletedId
-        );
-    }
-
-    protected readonly location = location;
-
-    favoriteToggled = output<void>();
 }

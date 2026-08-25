@@ -4,11 +4,11 @@ import {RouterLink} from "@angular/router";
 import {ShortenPipe} from "../shorten-pipe/shorten.pipe";
 import {SpecialThingDirective} from "../directives/special-thing.directive";
 import {ScaleDirective} from "../directives/scale-directive";
-import {HousingService} from "../services/housing.service";
-import { HousingLocationInterface as HousingLocation } from './housing-location.interface';
 import {NgIcon, provideIcons} from "@ng-icons/core";
 import {heroHeartSolid} from "@ng-icons/heroicons/solid";
 import {heroHeart} from "@ng-icons/heroicons/outline";
+import {FavoritesStore} from "../stores/favorites-store";
+import {HousingLocationInterface} from "./housing-location.interface";
 
 @Component({
     selector: 'app-housing-location',
@@ -20,22 +20,18 @@ import {heroHeart} from "@ng-icons/heroicons/outline";
 })
 export class HousingLocationComponent {
 
-  @Input() housingLocation!: HousingLocation;
+    @Input() housingLocation!: HousingLocationInterface;
 
-  @Input() isFavorite = false;
+    readonly favoritesStore = inject(FavoritesStore);
+    readonly isFavorite = () => this.favoritesStore.favoriteIds().includes(this.housingLocation.id);
 
-  @Output() locationDeleted = new EventEmitter<number | string>();
+    locationDeleted = output<number | string>();
 
-  housingService: HousingService = inject(HousingService);
-
-  async onDelete(event: Event) {
-    event.stopPropagation();
-    event.preventDefault();
-
-    await this.housingService.deleteHousingLocationById(this.housingLocation.id);
-
-    this.locationDeleted.emit(this.housingLocation.id);
-
-  }
-    favoriteToggled = output<void>();
+    toggleFavorite(id: number) {
+        this.favoritesStore.toggleFavorite(id);
+    }
+    onDelete(event: MouseEvent) {
+        event.stopPropagation();
+        this.locationDeleted.emit(this.housingLocation.id);
+    }
 }

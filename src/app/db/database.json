@@ -131,18 +131,6 @@
       "availableUnits": 1,
       "latitude": 0,
       "longitude": 0
-    },
-    {
-      "id": 13,
-      "name": "House",
-      "city": "Wintertur1235345",
-      "state": "WT",
-      "photo": "https://static.vecteezy.com/system/resources/previews/022/880/529/non_2x/ai-generative-3d-modern-luxury-real-estate-house-for-sale-and-rent-luxury-property-concept-photo.jpg",
-      "wifi": true,
-      "laundry": true,
-      "availableUnits": 1,
-      "latitude": 0,
-      "longitude": 0
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
