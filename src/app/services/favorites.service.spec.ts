@@ -21,6 +21,12 @@ describe('FavoritesService', () => {
 
     it('id should be already present', () => {
         let testId = 1;
+        expect(service.isFavorite(testId)).toBeFalsy();
+
+        service.toggleFavorite(testId);
+
         expect(service.isFavorite(testId)).toBeTruthy();
+        expect(service.favoritesCount()).toBe(1);
+        expect(service.favoriteIds().has(testId)).toBeTruthy();
     })
 });
