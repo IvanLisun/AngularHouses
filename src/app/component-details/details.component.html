@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ApplyForm</title>
+</head>
+<body>
+    <article class = "listing-details">
+        <div class = "listing-description-container">
+        <section class="listing-description">
+            <h2 class="listing-heading">{{ housingLocation?.name }}</h2>
+            <p class="listing-location">{{ housingLocation?.city }}, {{ housingLocation?.state }}</p>
+
+            <ul class ="listing-features">
+                <li><strong>Available Units:</strong>{{ housingLocation?.availableUnits }}</li>
+                <li><strong>Wi-Fi:</strong>{{ housingLocation?.wifi ? 'Yes' : 'No' }}</li>
+                <li><strong>Laundry:</strong>{{ housingLocation?.laundry ? 'Yes' : 'No' }}</li>
+            </ul>
+        </section>
+
+        <article class="listing-apply">
+                <section class = "listing-head">
+                    <h2 class="section-heading">Apply to live here</h2>
+                </section>
+                <app-component-form> </app-component-form>
+                </article>
+            </div>
+
+            <div class="listing-media-container">
+                <img class = listing-photo [src]="$safeNavigationMigration(housingLocation?.photo)" alt="Photo of the house">
+            @if (housingLocation) {
+            <app-map
+            [latitude]="housingLocation.latitude"
+            [longitude]="housingLocation.longitude"
+            [locationName]="housingLocation.name">
+            </app-map>
+            }
+            </div>
+    </article>
+</body>
+</html>

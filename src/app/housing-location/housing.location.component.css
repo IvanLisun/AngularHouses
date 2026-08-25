@@ -1,0 +1,147 @@
+.listing {
+    background: var(--accent-color);
+    border-radius: 30px;
+    padding-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+.listing h2,
+.listing p {
+    text-decoration: none;
+}
+
+.listing-heading {
+    color: var(--primary-color);
+    padding: 10px 10px 0 10px;
+}
+.listing-photo {
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+}
+.listing-location {
+    padding: 10px 10px 10px 20px;
+}
+.listing-location::before {
+    content: url("/assets/location-pin.svg") / "";
+}
+
+.listing-info {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+section.listing a {
+    padding-left: 0px;
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.features {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px;
+    margin-top: auto;
+    padding-bottom: 10px;
+}
+
+.badge {
+    font-size: 0.75rem;
+    background-color: #ffffff;
+    color: var(--primary-color);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+section.listing a {
+    padding-left: 20px;
+    text-decoration: none;
+    color: var(--primary-color)
+}
+
+.delete-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #ff4d4d;
+    transform: scale(1.1);
+}
+
+.edit-btn {
+    display: inline-block !important;
+    width: auto !important;
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    color: #ffffff;
+    border: none;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 6px 0;
+}
+
+.edit-btn:hover {
+    background: linear-gradient(135deg, #4338ca 100%, #3730a3 100%);
+    transform: translateY(-1px);
+}
+
+.favorite-add-btn {
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8rem;
+    border-radius: 0.45rem;
+    width: fit-content;
+    align-self: center;
+
+    border: 1px solid #b79ad8;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: #49206c;
+
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.18s ease;
+}
+
+.favorite-add-btn:hover {
+    background: #f2e9ff;
+    border-color: #6c2fa0;
+    transform: translateY(-1px);
+}
+
+.favorite-add-btn:focus-visible {
+    outline: 3px solid #caa7f3;
+    outline-offset: 3px;
+}
+
+.favorite-add-btn ng-icon {
+    font-size: 1.8rem;
+}

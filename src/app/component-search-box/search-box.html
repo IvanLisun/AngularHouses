@@ -1,0 +1,12 @@
+<section>
+    <form>
+        <input type="text"
+               placeholder="Filter by city or name"
+               [(ngModel)]="filterQuery"
+               name="filter"
+               (input)="onSearch()"
+               (keyup.enter)="onSearch()">
+        <button class="primary" type="button" (click)="onSearch()">Search</button>
+        <button class="deleteButton" type="button" (click)="clearSearch()">Delete </button>
+    </form>
+</section>

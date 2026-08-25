@@ -1,0 +1,137 @@
+{
+  "locations": [
+    {
+      "id": 0,
+      "name": "Acme Fresh Start Housing",
+      "city": "Chicago",
+      "state": "IL",
+      "photo": "/assets/bernard-hermant-CLKGGwIBTaY-unsplash.jpg",
+      "availableUnits": 4,
+      "wifi": true,
+      "laundry": true,
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    {
+      "id": 1,
+      "name": "A113 Transitional Housing",
+      "city": "Santa Monica",
+      "state": "CA",
+      "photo": "/assets/brandon-griggs-wR11KBaB86U-unsplash.jpg",
+      "availableUnits": 0,
+      "wifi": false,
+      "laundry": true,
+      "latitude": 34.0195,
+      "longitude": -118.4912
+    },
+    {
+      "id": 2,
+      "name": "Warm Beds Housing Support",
+      "city": "Juneau",
+      "state": "AK",
+      "photo": "/assets/i-do-nothing-but-love-lAyXdl1-Wmc-unsplash.jpg",
+      "availableUnits": 1,
+      "wifi": false,
+      "laundry": false,
+      "latitude": 58.3019,
+      "longitude": -134.4197
+    },
+    {
+      "id": 3,
+      "name": "Homesteady Housing",
+      "city": "Chicago",
+      "state": "IL",
+      "photo": "/assets/ian-macdonald-W8z6aiwfi1E-unsplash.jpg",
+      "wifi": true,
+      "laundry": false,
+      "availableUnits": 1,
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    {
+      "id": 4,
+      "name": "Happy Homes Group",
+      "city": "Gary",
+      "state": "IN",
+      "photo": "/assets/krzysztof-hepner-978RAXoXnH4-unsplash.jpg",
+      "availableUnits": 1,
+      "wifi": true,
+      "laundry": false,
+      "latitude": 41.5934,
+      "longitude": -87.3464
+    },
+    {
+      "id": 5,
+      "name": "Hopeful Apartment Group",
+      "city": "Oakland",
+      "state": "CA",
+      "photo": "/assets/r-architecture-JvQ0Q5IkeMM-unsplash.jpg",
+      "availableUnits": 2,
+      "wifi": true,
+      "laundry": true,
+      "latitude": 37.8044,
+      "longitude": -122.2712
+    },
+    {
+      "id": 6,
+      "name": "Seriously Safe Towns12",
+      "city": "Oakland",
+      "state": "CA",
+      "photo": "/assets/phil-hearing-IYfp2Ixe9nM-unsplash.jpg",
+      "wifi": true,
+      "laundry": true,
+      "availableUnits": 5,
+      "latitude": 37.8044,
+      "longitude": -122.2712
+    },
+    {
+      "id": 7,
+      "name": "Hopeful Housing Solutions",
+      "city": "Oakland",
+      "state": "CA",
+      "photo": "/assets/r-architecture-GGupkreKwxA-unsplash.jpg",
+      "availableUnits": 2,
+      "wifi": true,
+      "laundry": true,
+      "latitude": 37.8044,
+      "longitude": -122.2712
+    },
+    {
+      "id": 8,
+      "name": "Seriously Safe Towns",
+      "city": "Oakland",
+      "state": "CA",
+      "photo": "/assets/saru-robert-9rP3mxf8qWI-unsplash.jpg",
+      "availableUnits": 10,
+      "wifi": false,
+      "laundry": false,
+      "latitude": 37.8044,
+      "longitude": -122.2712
+    },
+    {
+      "id": 10,
+      "name": "House",
+      "city": "Basel",
+      "state": "BS",
+      "photo": "https://static.vecteezy.com/system/resources/previews/027/792/964/large_2x/modern-house-exterior-luxury-house-with-garage-and-terrace-real-estate-concept-ai-generative-photo.jpg",
+      "wifi": true,
+      "laundry": true,
+      "availableUnits": 1,
+      "latitude": 0,
+      "longitude": 0
+    },
+    {
+      "id": 12,
+      "name": "House",
+      "city": "Bern123",
+      "state": "BN",
+      "photo": "https://static.vecteezy.com/system/resources/previews/022/880/529/non_2x/ai-generative-3d-modern-luxury-real-estate-house-for-sale-and-rent-luxury-property-concept-photo.jpg",
+      "wifi": true,
+      "laundry": true,
+      "availableUnits": 1,
+      "latitude": 0,
+      "longitude": 0
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

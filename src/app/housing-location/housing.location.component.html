@@ -1,0 +1,33 @@
+<section class="listing" appSpecialThing appScaleDirective>
+
+    <a [routerLink]="['/details', housingLocation.id]" class="listing-link">
+        <img class="listing-photo" [src]="housingLocation.photo"
+             alt="Exterior photo of {{housingLocation.name}}">
+    </a>
+    <button
+            class="favorite-add-btn"
+            type="button"
+            (click)="favoriteToggled.emit()"
+    >
+        <ng-icon [name]="isFavorite ? 'heroHeartSolid' : 'heroHeart'" />
+        {{ isFavorite ? 'Saved' : 'Add to favorites' }}
+    </button>
+
+    <button class="delete-btn" (click)="onDelete($event)" title="Delete location">×</button>
+
+    <div class="listing-info">
+        <a [routerLink]="['/details', housingLocation.id]" class="details-link">
+            <h2 class="listing-heading">{{ housingLocation.name | shorten: 15 }}</h2>
+        </a>
+        <p class="listing-location">{{ housingLocation.city }}, {{ housingLocation.state }}</p>
+        <div class="features">
+            @if (housingLocation.wifi) {
+                <span class="badge">WI-FI</span>
+            }
+            @if (housingLocation.laundry) {
+                <span class="badge">Laundry</span>
+            }
+        </div>
+        <button class ="edit-btn" [routerLink]="['/edit', housingLocation.id]">✏️ Edit</button>
+    </div>
+</section>

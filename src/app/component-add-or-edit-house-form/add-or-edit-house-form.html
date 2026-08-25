@@ -1,0 +1,22 @@
+<article class="form-page">
+    <form [formGroup]="applyForm" (ngSubmit)="submitApplication()" class="add-form-container">
+        <h3>{{ existingLocation ? 'Edit Housing Location' : 'Add New Housing Location' }}</h3>
+
+        <label>Name</label>
+        <input type="text" placeholder="Name" formControlName="name">
+
+        <label>City</label>
+        <input type="text" placeholder="City" formControlName="city">
+
+        <label>State</label>
+        <input type="text" placeholder="State" formControlName="state">
+
+        <label>Photo URL</label>
+        <input type="text" placeholder="Photo URL" formControlName="photo">
+
+        <div class="form-buttons">
+            <button type="submit" class="save-btn">{{ existingLocation ? 'Update' : 'Save' }}</button>
+            <button type="button" class="cancel-btn" routerLink="/">Cancel</button>
+        </div>
+    </form>
+</article>
