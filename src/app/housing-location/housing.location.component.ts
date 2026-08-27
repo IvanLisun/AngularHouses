@@ -14,7 +14,7 @@ import {HousingLocationInterface} from "./housing-location.interface";
     selector: 'app-housing-location',
     imports: [RouterLink, ShortenPipe, SpecialThingDirective, ScaleDirective, NgIcon],
     templateUrl: './housing.location.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrls: ['./housing.location.component.css'],
     providers: [provideIcons({ heroHeart, heroHeartSolid })],
 })

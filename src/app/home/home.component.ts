@@ -11,7 +11,7 @@ import {FavoritesStore} from "../stores/favorites-store";
     selector: 'app-home',
     templateUrl: './home.component.html',
     imports: [ReactiveFormsModule, HousingLocationComponent, SpecialThingDirective, SearchBoxComponent, RouterLink],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrls: ['./home.component.css'],
 })
 export class HomeComponent {
@@ -41,5 +41,9 @@ export class HomeComponent {
 
     filteredResults(text: string) {
         this.searchQuery.set(text);
+    }
+
+    async deleteHousingLocation(id: number | string) {
+        await this.housingService.deleteHousingLocationById(Number(id));
     }
 }

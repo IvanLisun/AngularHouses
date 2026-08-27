@@ -16,4 +16,12 @@ describe('FavoritesStore', () => {
   it('should be created', () => {
     expect(store).toBeTruthy();
   });
+
+  it('should add a house to favorites', () => {
+    const store = TestBed.inject(FavoritesStore);
+
+    store.toggleFavorite(5);
+
+    expect(store.favoriteIds()).toContain(5);
+  })
 });

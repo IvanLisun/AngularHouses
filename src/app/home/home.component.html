@@ -16,7 +16,8 @@
     @for (housingLocation of filteredLocationList(); track housingLocation.id) {
         <app-housing-location
                 [housingLocation]="housingLocation"
-                appSpecialThing>
+                appSpecialThing
+                (locationDeleted)="deleteHousingLocation($event)">
         </app-housing-location>
         }
     } @else {

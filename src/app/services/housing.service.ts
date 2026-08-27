@@ -61,9 +61,23 @@ export class HousingService {
     }
 
     async deleteHousingLocationById(id: number): Promise<void> {
-        await fetch(`${this.url}/${id}`, {
-            method: 'DELETE'
-        });
+        try {
+            const response = await fetch(`${this.url}/${id}`, {
+                method: 'DELETE'
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to delete location with id ${id}`);
+            }
+
+            patchState(this.state, (state) => ({
+                housingLocationList: state.housingLocationList.filter(item => item.id !== id)
+            }));
+
+        } catch (error) {
+            console.error('Error deleting housing location:', error);
+            throw error;
+        }
     }
 
     async updateHousingLocation(id: number, housingLocation: HousingLocationInterface) {
