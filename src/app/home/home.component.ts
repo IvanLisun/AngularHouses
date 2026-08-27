@@ -1,4 +1,4 @@
-import {Component, inject, ChangeDetectionStrategy, signal, computed} from '@angular/core';
+import {Component, inject, ChangeDetectionStrategy, signal, computed, OnInit} from '@angular/core';
 import {HousingLocationComponent} from "../housing-location/housing.location.component";
 import {HousingService} from "../services/housing.service";
 import {ReactiveFormsModule} from '@angular/forms';
@@ -14,7 +14,7 @@ import {FavoritesStore} from "../stores/favorites-store";
     changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrls: ['./home.component.css'],
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
 
     readonly housingService = inject(HousingService);
     readonly favoritesStore = inject(FavoritesStore);
@@ -22,6 +22,10 @@ export class HomeComponent {
     readonly searchQuery = signal('');
     constructor() {
         this.housingService.getAllHousingLocations();
+    }
+
+    ngOnInit(): void {
+        // window.alert("ngOnInit")
     }
 
     readonly filteredLocationList = computed(() => {
